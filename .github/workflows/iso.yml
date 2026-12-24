@@ -12,7 +12,6 @@ jobs:
         uses: actions/checkout@v4
       - name: Prepare build inputs
         run: |
-          gzip -dc build.sh.gz > build.sh
           gzip -dc dogicapixel.ttf.gz > dogicapixel.ttf
       - name: Build ISO
         run: docker run --privileged -v "$PWD:/src" debian:trixie bash /src/build.sh
