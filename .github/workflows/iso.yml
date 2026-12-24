@@ -1,0 +1,25 @@
+name: PixelOS ISO
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build-iso:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Prepare build inputs
+        run: |
+          gzip -dc build.sh.gz > build.sh
+          gzip -dc dogicapixel.ttf.gz > dogicapixel.ttf
+      - name: Build ISO
+        run: docker run --privileged -v "$PWD:/src" debian:trixie bash /src/build.sh
+      - name: Upload ISO
+        uses: actions/upload-artifact@v4
+        with:
+          name: pixelos-iso
+          path: pixelos-1bit.iso
+          if-no-files-found: error
+          compression-level: 0
